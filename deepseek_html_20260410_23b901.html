@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>三明智算中心 · 中国移动</title>
+  <!-- 字体与图标库 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS 动画库 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #02060c;
+      color: #e9f1fe;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    /* 丰富多层背景 */
+    .bg-layer-1 {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle at 20% 25%, rgba(0, 160, 255, 0.15) 0%, transparent 40%),
+                  radial-gradient(circle at 80% 75%, rgba(100, 0, 255, 0.1) 0%, transparent 45%),
+                  radial-gradient(circle at 40% 60%, rgba(0, 200, 255, 0.05) 0%, transparent 60%);
+      pointer-events: none; z-index: 0;
+    }
+    .bg-layer-2 {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background-image: 
+        linear-gradient(rgba(30, 140, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 140, 255, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none; z-index: 0;
+    }
+    .bg-layer-3 {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.8" fill="rgba(0,180,255,0.08)"/></pattern></defs><rect width="100%" height="100%" fill="url(%23dots)"/></svg>');
+      pointer-events: none; z-index: 0;
+      opacity: 0.6;
+    }
+    .wrapper {
+      position: relative; z-index: 2;
+      max-width: 1400px; margin: 0 auto; padding: 0 30px 80px;
+    }
+    /* 头部Logo */
+    .page-header {
+      display: flex; align-items: center; gap: 16px;
+      padding: 28px 0 20px; border-bottom: 1px solid rgba(0, 200, 255, 0.2);
+      margin-bottom: 30px;
+    }
+    .cmcc-logo { display: flex; align-items: center; gap: 12px; }
+    .cmcc-icon {
+      background: linear-gradient(145deg, #0066ff, #00a2ff);
+      width: 48px; height: 48px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,160,255,0.4);
+      transition: transform 0.3s;
+    }
+    .cmcc-icon:hover { transform: scale(1.05); }
+    .cmcc-icon i { font-size: 28px; color: white; }
+    .cmcc-text {
+      font-weight: 700; font-size: 1.4rem;
+      background: linear-gradient(to right, #fff, #b0dcff);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .cmcc-sub {
+      margin-left: auto; background: rgba(0, 180, 255, 0.12);
+      padding: 8px 22px; border-radius: 40px; border: 1px solid rgba(0, 200, 255, 0.3);
+      backdrop-filter: blur(10px); font-weight: 500;
+      transition: box-shadow 0.3s;
+    }
+    .cmcc-sub:hover { box-shadow: 0 0 20px #0066ff66; }
+
+    /* 统一卡片 */
+    .card {
+      background: rgba(8, 22, 40, 0.55); backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(0, 191, 255, 0.25);
+      border-radius: 40px; padding: 32px; box-shadow: 0 30px 40px -15px rgba(0,0,0,0.7);
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      height: 100%; display: flex; flex-direction: column;
+    }
+    .card:hover {
+      border-color: rgba(0, 200, 255, 0.6);
+      box-shadow: 0 30px 50px -10px #00336680;
+      transform: translateY(-4px);
+    }
+    .section-header {
+      display: flex; align-items: center; gap: 16px; margin-bottom: 28px;
+    }
+    .section-header i {
+      font-size: 2rem; color: #3dc2ff;
+      background: rgba(0, 200, 255, 0.15); padding: 12px; border-radius: 20px;
+      transition: all 0.3s;
+    }
+    .card:hover .section-header i { background: rgba(0, 200, 255, 0.25); box-shadow: 0 0 15px #00a6ff; }
+    .section-header h2 { font-weight: 700; font-size: 1.8rem; letter-spacing: -0.02em; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5,1fr); gap: 20px; }
+
+    /* 图片接口 */
+    .img-interface {
+      background: rgba(10, 30, 50, 0.3); border-radius: 24px;
+      margin: 20px 0 10px; overflow: hidden;
+      border: 1px solid rgba(0, 191, 255, 0.2);
+      transition: border 0.3s, box-shadow 0.3s;
+    }
+    .img-interface:hover {
+      border-color: #3da2ff;
+      box-shadow: 0 0 25px #004c99;
+    }
+    .img-interface img {
+      width: 100%; height: auto; max-height: 260px;
+      object-fit: contain; display: block; border-radius: 24px;
+      background-color: #0a1a2a;
+    }
+
+    /* 五大基础设施 */
+    .infra-grid-new {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 10px;
+    }
+    .infra-item {
+      background: linear-gradient(145deg, #0b1f35, #051220); border-radius: 28px;
+      padding: 24px 12px; text-align: center; border: 1px solid #2a6080;
+      transition: all 0.3s; backdrop-filter: blur(5px);
+    }
+    .infra-item:hover { transform: translateY(-8px) scale(1.02); border-color: #4da6ff; box-shadow: 0 15px 25px -5px #000000cc; }
+    .infra-icon-lg { font-size: 40px; color: #5db9ff; margin-bottom: 16px; transition: transform 0.3s; }
+    .infra-item:hover .infra-icon-lg { transform: scale(1.1); }
+    .infra-item h3 { font-size: 1.2rem; margin-bottom: 10px; }
+
+    /* 总体情况对称布局 */
+    .info-grid-symmetric {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 30px;
+    }
+    .info-block {
+      background: rgba(0, 30, 60, 0.3); border-radius: 28px;
+      padding: 24px; border: 1px solid rgba(0, 160, 255, 0.2);
+    }
+    .info-title {
+      font-size: 1.3rem; font-weight: 700; margin-bottom: 20px;
+      color: #aad0ff; border-bottom: 1px solid #2a6080; padding-bottom: 12px;
+    }
+    .info-row {
+      display: flex; margin: 14px 0; align-items: flex-start;
+    }
+    .info-icon {
+      width: 32px; color: #3dc2ff; font-size: 1.2rem;
+    }
+    .info-content { flex: 1; }
+
+    /* 战略定位内容充实 */
+    .strategy-highlight {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;
+    }
+    .strategy-item {
+      background: rgba(0, 40, 70, 0.4); border-radius: 20px;
+      padding: 16px 20px; border: 1px solid #1e5780;
+    }
+
+    /* 配电四层 */
+    .power-panel { display: flex; flex-direction: column; gap: 16px; margin: 10px 0; }
+    .power-row {
+      display: flex; align-items: center; gap: 20px; background: rgba(10, 30, 50, 0.5);
+      border-radius: 28px; padding: 20px 24px; border: 1px solid #2a6a9e;
+      backdrop-filter: blur(8px); transition: all 0.3s;
+    }
+    .power-row:hover { border-color: #3da2ff; background: rgba(15, 40, 65, 0.7); transform: translateX(6px); }
+    .power-icon {
+      width: 64px; height: 64px; background: #0e2845; border-radius: 20px;
+      display: flex; align-items: center; justify-content: center; border: 1px solid #3a8fc0;
+      transition: box-shadow 0.3s;
+    }
+    .power-row:hover .power-icon { box-shadow: 0 0 20px #0088ff; }
+    .power-icon i { font-size: 30px; color: #7ac4ff; }
+    .power-content { flex: 1; }
+    .power-title { font-size: 1.4rem; font-weight: 700; color: #c6e2ff; }
+    .power-badge {
+      padding: 8px 16px; background: #004488; border-radius: 30px;
+      font-weight: 600; border: 1px solid #3da2ff; white-space: nowrap;
+    }
+
+    /* 福建地图 */
+    .fujian-map { max-width: 100%; margin: 15px 0; }
+    .map-svg { width: 100%; height: auto; filter: drop-shadow(0 0 18px #004c99); }
+    .city-dot { fill: #3dc2ff; filter: drop-shadow(0 0 8px #00a6ff); cursor: pointer; transition: r 0.2s; }
+    .city-dot:hover { r: 12; fill: #fff; }
+    .conn-line { stroke: #3da2ff; stroke-width: 2.5; stroke-dasharray: 6 4; animation: dash 2.2s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -20; } }
+
+    /* Hero */
+    .hero { padding: 30px 0 40px; text-align: center; }
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 5rem); font-weight: 800;
+      background: linear-gradient(135deg, #fff, #a2d2ff, #7bb9ff);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      margin-bottom: 15px;
+    }
+    .kpi-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 60px; margin: 30px 0; }
+    .kpi-item { text-align: center; transition: transform 0.3s; }
+    .kpi-item:hover { transform: scale(1.05); }
+    .kpi-num { font-size: 3rem; font-weight: 800; background: linear-gradient(145deg, #fff, #c0e2ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    .badge-container { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 20px 0; }
+    .badge {
+      background: rgba(0, 160, 255, 0.15); padding: 8px 20px;
+      border-radius: 40px; border: 1px solid #2a7ab0;
+      font-weight: 500; backdrop-filter: blur(5px);
+    }
+
+    .progress-wrap { margin: 15px 0; }
+    .bar-bg { height: 14px; background: #132a42; border-radius: 30px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #00b4ff, #0066ff, #00b4ff); background-size: 200% 100%; border-radius: 30px; transition: width 1.8s; animation: shimmer 2s infinite; }
+    @keyframes shimmer { 0% { background-position: 0% 0; } 100% { background-position: 200% 0; } }
+
+    .feature-list { list-style: none; }
+    .feature-list li { margin: 10px 0; display: flex; align-items: center; gap: 10px; }
+
+    @media (max-width: 1000px) { .infra-grid-new { grid-template-columns: repeat(3,1fr); } .info-grid-symmetric { grid-template-columns: 1fr; } .strategy-highlight { grid-template-columns: 1fr; } }
+    @media (max-width: 800px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .power-row { flex-wrap: wrap; } }
+    .countup { display: inline-block; }
+    .photo-caption { color: #9ac4ff; margin-top: 6px; font-size: 0.9rem; }
+    .pulse-glow { animation: softPulse 3s infinite; }
+    @keyframes softPulse { 0% { box-shadow: 0 0 5px #0088ff; } 50% { box-shadow: 0 0 25px #3aa8ff; } 100% { box-shadow: 0 0 5px #0088ff; } }
+  </style>
+</head>
+<body>
+<div class="bg-layer-1"></div><div class="bg-layer-2"></div><div class="bg-layer-3"></div>
+<div class="wrapper">
+  <div class="page-header" data-aos="fade-down">
+    <div class="cmcc-logo"><div class="cmcc-icon"><i class="fas fa-signal"></i></div><span class="cmcc-text">中国移动</span></div>
+    <div class="cmcc-sub">（福建三明）智算中心</div>
+  </div>
+
+  <section class="hero" data-aos="fade-up">
+    <h1>智算引擎 · 赋能未来</h1>
+    <div style="font-size:1.2rem; color:#b8d0f0;">闽西北规模最大 · 副省级智算中心 · 规划机架1000+</div>
+    
+    <div class="img-interface" style="max-width:850px; margin:30px auto;" data-aos="zoom-in-up">
+      <img src="https://s41.ax1x.com/2026/04/10/ped7MPU.jpg" alt="三明智算中心外观" style="max-height:320px;">
+    </div>
+    <p class="photo-caption">⬆️ 智算中心大楼 · 七层 · 面积9497㎡</p>
+
+    <div class="kpi-grid">
+      <div class="kpi-item"><div class="kpi-num"><span class="countup" data-target="1000">0</span>+</div><div>规划机架</div></div>
+      <div class="kpi-item"><div class="kpi-num"><span class="countup" data-target="3">0</span>亿</div><div>规划投资</div></div>
+      <div class="kpi-item"><div class="kpi-num">99.999%</div><div>供电可靠性</div></div>
+      <div class="kpi-item"><div class="kpi-num">≤1.3</div><div>设计PUE</div></div>
+    </div>
+    <div class="badge-container">
+      <span class="badge"><i class="fas fa-map-pin"></i> 三明沙县区长泰南路C地块</span>
+      <span class="badge"><i class="fas fa-wifi"></i> 出口带宽200G+</span>
+      <span class="badge"><i class="fas fa-certificate"></i> 国家A级 · Tier III+</span>
+      <span class="badge"><i class="fas fa-gem"></i> 中国移动IDC钻石五星级</span>
+    </div>
+  </section>
+
+  <!-- 总体情况 + 战略定位 -->
+  <div class="grid-2" style="margin-bottom:40px;">
+    <!-- 总体情况卡片 -->
+    <div class="card" data-aos="fade-right">
+      <div class="section-header"><i class="fas fa-chart-pie"></i><h2>总体情况</h2></div>
+      <div class="info-grid-symmetric">
+        <div class="info-block">
+          <div class="info-title"><i class="fas fa-bullseye"></i> 项目定位</div>
+          <div class="info-row">
+            <div class="info-icon"><i class="fas fa-location-dot"></i></div>
+            <div class="info-content">位于三明沙县区长泰南路C地块</div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon"><i class="fas fa-sitemap"></i></div>
+            <div class="info-content">中国移动全国“4+N+31+X”布局规划的副省级智算中心</div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon"><i class="fas fa-crown"></i></div>
+            <div class="info-content">三明目前闽西北规模最大、最完善的“新基建”项目</div>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="info-title"><i class="fas fa-ruler-combined"></i> 建设规模</div>
+          <div class="info-row">
+            <div class="info-icon"><i class="fas fa-building"></i></div>
+            <div class="info-content">共计7层，面积 9497m²</div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon"><i class="fas fa-coins"></i></div>
+            <div class="info-content">规划投资约 3亿元</div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon"><i class="fas fa-server"></i></div>
+            <div class="info-content">规划机架 1000架+，出口带宽 200G以上</div>
+          </div>
+        </div>
+        <div style="grid-column: span 2;">
+          <div class="info-block" style="margin-top:0;">
+            <div class="info-title"><i class="fas fa-medal"></i> 建设等级</div>
+            <div class="badge-container" style="justify-content:flex-start; margin:5px 0 15px;">
+              <span class="badge">国家A级数据中心标准</span>
+              <span class="badge">TIER III+ 国际标准</span>
+              <span class="badge">中国移动IDC钻石五星级</span>
+            </div>
+            <div class="info-title"><i class="fas fa-microchip"></i> 产业定位</div>
+            <div class="info-row">
+              <div class="info-icon"><i class="fas fa-globe"></i></div>
+              <div class="info-content">支撑福建全省IDC、智算业务，助力5G、物联网、互联网、人工智能、云计算、区块链等新技术发展，形成集研发、生产、运维为一体，贯穿上下游的综合性产业园区。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="img-interface"><img src="https://s41.ax1x.com/2026/04/10/ped7HZq.png" alt="配电系统实景"></div>
+      <p class="photo-caption">配电系统实景</p>
+    </div>
+
+    <!-- 战略定位卡片（充实内容，消除空旷） -->
+    <div class="card" data-aos="fade-left">
+      <div class="section-header"><i class="fas fa-sitemap"></i><h2>战略定位 · 省级节点</h2></div>
+      <p style="margin-bottom:16px; font-weight:500;">三明智算中心作为闽西北规模最大的智算中心，与福建移动南北数据中心并列为省级数据中心节点。</p>
+      
+      <!-- 协同机制四个要点 -->
+      <div class="strategy-highlight">
+        <div class="strategy-item">
+          <i class="fas fa-cloud-upload-alt" style="color:#3dc2ff; font-size:1.6rem; margin-bottom:8px; display:block;"></i>
+          <strong>互联互通</strong>
+          <p style="font-size:0.9rem; margin-top:5px;">算力资源按需调度</p>
+        </div>
+        <div class="strategy-item">
+          <i class="fas fa-robot" style="color:#3dc2ff; font-size:1.6rem; margin-bottom:8px; display:block;"></i>
+          <strong>智能协同</strong>
+          <p style="font-size:0.9rem; margin-top:5px;">运维能力智能协同</p>
+        </div>
+        <div class="strategy-item">
+          <i class="fas fa-shield-alt" style="color:#3dc2ff; font-size:1.6rem; margin-bottom:8px; display:block;"></i>
+          <strong>统一生效</strong>
+          <p style="font-size:0.9rem; margin-top:5px;">安全策略统一生效</p>
+        </div>
+        <div class="strategy-item">
+          <i class="fas fa-leaf" style="color:#3dc2ff; font-size:1.6rem; margin-bottom:8px; display:block;"></i>
+          <strong>全域推广</strong>
+          <p style="font-size:0.9rem; margin-top:5px;">绿色实践全域推广</p>
+        </div>
+      </div>
+
+      <!-- 福建地图 -->
+      <div class="fujian-map">
+        <svg viewBox="0 0 320 350" class="map-svg">
+          <path d="M120,20 L180,15 L240,30 L270,70 L260,120 L240,170 L210,210 L180,250 L150,280 L120,310 L95,290 L75,260 L55,220 L45,170 L55,120 L75,70 Z" fill="#0a2440" stroke="#2a7ab0" stroke-width="2.5" opacity="0.8" />
+          <line x1="150" y1="165" x2="100" y2="115" class="conn-line" />
+          <line x1="150" y1="165" x2="195" y2="230" class="conn-line" />
+          <circle cx="100" cy="115" r="9" class="city-dot" /><text x="70" y="108" class="city-label" fill="#aad0ff">福州</text>
+          <circle cx="150" cy="165" r="11" class="city-dot" fill="#fff" /><text x="132" y="180" class="city-label" fill="#ffd966">三明</text>
+          <circle cx="195" cy="230" r="9" class="city-dot" /><text x="202" y="248" class="city-label" fill="#aad0ff">厦门</text>
+        </svg>
+      </div>
+      
+      <!-- 全省资源底栏 -->
+      <div style="background: rgba(0,100,200,0.15); border-radius: 20px; padding: 16px 20px; margin-top: 10px; border:1px solid #2a6080;">
+        <i class="fas fa-dice-d6" style="margin-right:8px;"></i>
+        <strong>全省资源：</strong>福州30000柜 · 三明1000+柜 · 全省1万+可售柜 · 30T+宽带资源
+      </div>
+    </div>
+  </div>
+
+  <!-- 五大基础设施 -->
+  <div class="card" data-aos="fade-up">
+    <div class="section-header"><i class="fas fa-cubes"></i><h2>智算中心五大基础设施</h2></div>
+    <div class="infra-grid-new">
+      <div class="infra-item"><div class="infra-icon-lg"><i class="fas fa-network-wired"></i></div><h3>网络系统</h3></div>
+      <div class="infra-item"><div class="infra-icon-lg"><i class="fas fa-bolt"></i></div><h3>配电系统</h3></div>
+      <div class="infra-item"><div class="infra-icon-lg"><i class="fas fa-wind"></i></div><h3>制冷系统</h3></div>
+      <div class="infra-item"><div class="infra-icon-lg"><i class="fas fa-fire-extinguisher"></i></div><h3>消控系统</h3></div>
+      <div class="infra-item"><div class="infra-icon-lg"><i class="fas fa-video"></i></div><h3>监控安防</h3></div>
+    </div>
+  </div>
+
+  <!-- 网络系统 -->
+  <div class="card" style="margin-top:40px;" data-aos="fade-up">
+    <div class="section-header"><i class="fas fa-shield-virus"></i><h2>网络系统 · 四路由·等保三级</h2></div>
+    <p>依托福建省际省干业务出口节点，建设高标准网络架构，充分考虑灾备冗余。拥有四路由出局，高速率、低时延的传输通道。通过公安部三级等保认证（DJCP），为中国最权威的信息安全等级资格认证，提供优质高保障的网络服务。</p>
+  </div>
+
+  <!-- 配电系统 -->
+  <div class="card" style="margin-top:40px;" data-aos="fade-up">
+    <div class="section-header"><i class="fas fa-bolt"></i><h2>配电系统 · 四层递进式电力保障</h2></div>
+    <p>供电系统采用四层递进式电力保障体系，供电路由2N配置，供电可靠性高达99.999%</p>
+    <div class="power-panel">
+      <div class="power-row"><div class="power-icon"><i class="fas fa-plug"></i></div><div class="power-content"><div class="power-title">第一层：双路市电</div><div class="power-desc">1#金沙变、2#城东变 · 专线专用 · 母联自动投切 · 物理隔离</div></div></div>
+      <div class="power-row"><div class="power-icon"><i class="fas fa-charging-station"></i></div><div class="power-content"><div class="power-title">第二层：UPS系统</div><div class="power-desc">N+1冗余 · 双总线架构 · 末端无缝切换 · 15min续航</div></div></div>
+      <div class="power-row"><div class="power-icon"><i class="fas fa-oil-can"></i></div><div class="power-content"><div class="power-title">第三层：柴油机组</div><div class="power-desc">持续供油 · 高压柴发系统</div></div></div>
+      <div class="power-row"><div class="power-icon"><i class="fas fa-server"></i></div><div class="power-content"><div class="power-title">第四层：柜级精准保障</div><div class="power-desc">净化缓冲 · 列间空调U电</div></div></div>
+    </div>
+    <div style="text-align:center; margin:20px 0;"><span class="pulse-glow" style="background:#004488; padding:10px 30px; border-radius:40px;"><i class="fas fa-check-circle"></i> 供电可靠性99.999% · 动力永不中断</span></div>
+    <div class="img-interface"><img src="https://s41.ax1x.com/2026/04/10/ped7TLn.png" alt="高压柴油发电机组"></div>
+    <p class="photo-caption">高压柴发机组 · 2000kW · 15m³油罐</p>
+  </div>
+
+  <!-- 制冷系统 -->
+  <div class="card" style="margin-top:40px;" data-aos="fade-up">
+    <div class="section-header"><i class="fas fa-snowflake"></i><h2>制冷系统 · 高效风冷 PUE&lt;1.3</h2></div>
+    <p>目前采用高效风冷方案，预留远期大功率水冷制冷能力。空调N+X配置，满载PUE可低于1.3。智算机房内列间空调采用U电供电，市电全断情况下支持不小于15min应急续航。</p>
+    <ul class="feature-list mt-4">
+      <li><i class="fas fa-check-circle" style="color:#2ecc71;"></i> 控制精度高、制冷效率高（EC风机自动调整风量）</li>
+      <li><i class="fas fa-check-circle" style="color:#2ecc71;"></i> 结构简单，易于维护，故障和维护成本更低</li>
+      <li><i class="fas fa-check-circle" style="color:#2ecc71;"></i> 冷热隔离，节能高效，热通道隔离低运行功耗</li>
+    </ul>
+    <div class="progress-wrap"><div class="progress-label"><span>设计PUE 1.3</span><span>行业平均 1.5</span></div><div class="bar-bg"><div class="bar-fill" style="width:87%"></div></div></div>
+  </div>
+
+  <!-- 消防系统 -->
+  <div class="card" style="margin-top:40px;" data-aos="fade-up">
+    <div class="section-header"><i class="fas fa-fire-extinguisher"></i><h2>消防系统 · 全场景分级防护</h2></div>
+    <p><strong>核心理念：</strong>高可靠、零设备损害、极早预警、强联动。</p>
+    <div class="grid-2 mt-4">
+      <div>
+        <h4>四套系统</h4>
+        <ul class="feature-list">
+          <li><i class="fas fa-wind"></i> 气体灭火系统：洁净气体、快速高效</li>
+          <li><i class="fas fa-water"></i> 水喷淋系统：经济实用、精准触发</li>
+          <li><i class="fas fa-spray-can"></i> 水喷雾系统：杜绝飞溅、稳定可控</li>
+          <li><i class="fas fa-search"></i> 极早期系统：烟雾探测、精准采样</li>
+        </ul>
+      </div>
+      <div>
+        <h4>配套设施</h4>
+        <ul class="feature-list">
+          <li><i class="fas fa-building"></i> 消防监控中心：7*24h值守，掌控园区全局</li>
+          <li><i class="fas fa-water-pump"></i> 消防地下泵房：100m³消防水池，双泵备用，独立供配电回路</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 监控安防 -->
+  <div class="card" style="margin-top:40px;" data-aos="fade-up">
+    <div class="section-header"><i class="fas fa-eye"></i><h2>智能监控及安防 · 7×24h指挥调度</h2></div>
+    <p>建设完善的智能监控系统（DCIM），提供各设备状态、性能、维护的全方位信息，7*24小时专业人员值守。</p>
+    <div class="grid-2 mt-4">
+      <div>
+        <h4>监控范围</h4>
+        <ul class="feature-list">
+          <li><i class="fas fa-temperature-high"></i> 温湿度监控</li>
+          <li><i class="fas fa-bolt"></i> 高压电力监控、上/下电监控</li>
+          <li><i class="fas fa-door-open"></i> 门禁状态监控、开关状态监控</li>
+          <li><i class="fas fa-video"></i> 机房/园区视频监控</li>
+        </ul>
+      </div>
+      <div>
+        <h4>管理平台</h4>
+        <ul class="feature-list">
+          <li><i class="fas fa-desktop"></i> IDC运维平台</li>
+          <li><i class="fas fa-bell"></i> 集中告警管理平台</li>
+          <li><i class="fas fa-cubes"></i> 综合资产管理平台</li>
+          <li><i class="fas fa-chart-line"></i> 动力环境监控系统</li>
+        </ul>
+      </div>
+    </div>
+    <div class="img-interface mt-4"><img src="https://s41.ax1x.com/2026/04/10/ped7HZq.png" alt="监控安防示意"></div>
+  </div>
+
+  <!-- 结尾 -->
+  <div class="card" style="margin-top:50px; text-align:center;" data-aos="fade-up">
+    <i class="fas fa-handshake fa-3x" style="color:#7ac8ff; margin-bottom:20px;"></i>
+    <h2>感谢聆听</h2>
+    <p style="font-size:1.4rem; font-weight:600;">中国移动通信集团福建公司沙县分公司</p>
+    <p class="mt-4" style="color:#aad0ff;">三明智算中心 · 闽西北算力高地，以可靠算力驱动数字经济</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: false, offset: 100, easing: 'ease-out-cubic' });
+  document.querySelectorAll('.countup').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    let current = 0;
+    const timer = setInterval(() => { current += target/35; if(current>=target){ el.innerText = target; clearInterval(timer); } else { el.innerText = Math.floor(current); } },20);
+  });
+  document.querySelectorAll('.bar-fill').forEach(fill => {
+    const w = fill.style.width; fill.style.width = '0%';
+    const obs = new IntersectionObserver((e)=>{ if(e[0].isIntersecting){ fill.style.width = w; obs.unobserve(fill); } });
+    obs.observe(fill);
+  });
+</script>
+</body>
+</html>
